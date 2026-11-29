@@ -1,0 +1,6 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#0f5c4c"/>
+  <rect x="24" y="24" width="352" height="252" rx="18" fill="rgba(255,255,255,0.12)"/>
+  <text x="200" y="150" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#fff">7 Wonders</text>
+  <text x="200" y="190" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="rgba(255,255,255,0.85)">Tabletop Vault</text>
+</svg>
