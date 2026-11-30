@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
 export default function LoginPage() {
   const { login } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
+  const fromCheckout = location.state?.from === '/checkout'
   const [error, setError] = useState('')
 
   async function onSubmit(e) {
@@ -15,7 +17,8 @@ export default function LoginPage() {
     const password = String(form.get('password') || '')
     try {
       const user = await login(username, password)
-      navigate(user.role === 'ADMIN' ? '/admin' : '/')
+      if (fromCheckout) navigate('/checkout', { replace: true })
+      else navigate(user.role === 'ADMIN' ? '/admin' : '/')
     } catch (err) {
       setError(err.message)
     }
@@ -44,7 +47,7 @@ export default function LoginPage() {
         {error && <p className="error">{error}</p>}
         <button type="submit">Sign in</button>
       </form>
-      <p>Need an account? <Link to="/register">Register</Link></p>
+      <p>Need an account? <Link to="/register" state={location.state}>Register</Link></p>
     </div>
     </div>
   )

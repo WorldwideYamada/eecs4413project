@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
 const emptyAddress = {
@@ -14,6 +14,8 @@ const emptyAddress = {
 export default function RegisterPage() {
   const { register } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
+  const fromCheckout = location.state?.from === '/checkout'
   const [form, setForm] = useState({
     username: '',
     password: '',
@@ -41,7 +43,7 @@ export default function RegisterPage() {
     setError('')
     try {
       await register(form)
-      navigate('/')
+      navigate(fromCheckout ? '/checkout' : '/', { replace: fromCheckout })
     } catch (err) {
       setError(err.message)
     }
@@ -76,7 +78,7 @@ export default function RegisterPage() {
         {error && <p className="error">{error}</p>}
         <button type="submit">Create account</button>
       </form>
-      <p>Already registered? <Link to="/login">Sign in</Link></p>
+      <p>Already registered? <Link to="/login" state={location.state}>Sign in</Link></p>
     </div>
     </div>
   )

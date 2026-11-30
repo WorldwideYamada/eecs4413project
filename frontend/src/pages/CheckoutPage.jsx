@@ -44,7 +44,7 @@ export default function CheckoutPage() {
       <div className="page-wrap">
         <div className="form-card">
           <h1>Checkout</h1>
-          <p>Please <Link to="/login">sign in</Link> or <Link to="/register">create an account</Link> to checkout. Your cart will be kept.</p>
+          <p>Please <Link to="/login" state={{ from: '/checkout' }}>sign in</Link> or <Link to="/register" state={{ from: '/checkout' }}>create an account</Link> to checkout. Your cart will be kept.</p>
         </div>
       </div>
     )
