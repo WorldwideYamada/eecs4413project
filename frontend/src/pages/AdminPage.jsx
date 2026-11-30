@@ -93,6 +93,7 @@ export default function AdminPage() {
   async function createItem(e) {
     e.preventDefault()
     setError('')
+    setMessage('')
     try {
       await api.post('/api/admin/inventory', {
         ...newItem,

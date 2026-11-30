@@ -65,9 +65,24 @@ public class CatalogService {
 
     @Transactional
     public ItemDto upsert(ItemUpsertRequest request) {
-        Item item = itemDao.findById(request.itemId()).orElseGet(Item::new);
-        item.setItemId(request.itemId());
-        item.setName(request.name());
+        String itemId = blankToNull(request.itemId());
+        String name = blankToNull(request.name());
+        if (itemId == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Item ID is required");
+        }
+        if (name == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Name is required");
+        }
+        if (request.price() == null || request.price().signum() < 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Price cannot be negative");
+        }
+        if (request.quantity() == null || request.quantity() < 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Quantity cannot be negative");
+        }
+
+        Item item = itemDao.findById(itemId).orElseGet(Item::new);
+        item.setItemId(itemId);
+        item.setName(name);
         item.setDescription(request.description());
         item.setCategory(request.category());
         item.setBrand(request.brand());
