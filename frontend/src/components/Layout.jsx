@@ -1,8 +1,10 @@
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { useCart } from '../context/CartContext'
 
 export default function Layout() {
   const { user, logout } = useAuth()
+  const { count } = useCart()
 
   return (
     <div className="app-shell">
@@ -15,7 +17,14 @@ export default function Layout() {
           <NavLink to="/" end>
             Games
           </NavLink>
-          <NavLink to="/cart">Cart</NavLink>
+          <NavLink to="/cart" className="cart-link">
+            Cart
+            {count > 0 && (
+              <span key={count} className="cart-badge" aria-label={`${count} items in cart`}>
+                {count > 99 ? '99+' : count}
+              </span>
+            )}
+          </NavLink>
           {user ? (
             <>
               <NavLink to="/profile">Profile</NavLink>

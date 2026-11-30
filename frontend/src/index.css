@@ -99,6 +99,28 @@ img { max-width: 100%; display: block; }
   border-radius: 2px;
   animation: underline-in 0.25s ease;
 }
+.nav a.cart-link { padding-right: 0.55rem; }
+.cart-badge {
+  position: absolute;
+  top: -0.45rem;
+  right: -0.6rem;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: #e5383b;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.1rem;
+  text-align: center;
+  box-sizing: border-box;
+  animation: badge-pop 0.25s ease;
+}
+@keyframes badge-pop {
+  from { transform: scale(0.4); }
+  to { transform: scale(1); }
+}
 
 .linkish {
   background: none;

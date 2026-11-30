@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api/client'
+import { useCart } from '../context/CartContext'
 
 export default function CatalogPage() {
+  const { syncCart } = useCart()
   const [items, setItems] = useState([])
   const [meta, setMeta] = useState({ categories: [], brands: [], genres: [] })
   const [category, setCategory] = useState('')
@@ -47,7 +49,7 @@ export default function CatalogPage() {
     setMessage('')
     setError('')
     try {
-      await api.post('/api/cart/items', { itemId, quantity: 1 })
+      syncCart(await api.post('/api/cart/items', { itemId, quantity: 1 }))
       setMessage('Added to cart')
     } catch (err) {
       setError(err.message)

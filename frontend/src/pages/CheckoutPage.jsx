@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { api } from '../api/client'
 import { useAuth } from '../context/AuthContext'
+import { useCart } from '../context/CartContext'
 
 const emptyAddress = {
   street: '',
@@ -14,6 +15,7 @@ const emptyAddress = {
 
 export default function CheckoutPage() {
   const { user } = useAuth()
+  const { refreshCart } = useCart()
   const navigate = useNavigate()
   const [cart, setCart] = useState(null)
   const [useSaved, setUseSaved] = useState(true)
@@ -79,6 +81,7 @@ export default function CheckoutPage() {
         cardCvv: useSaved ? null : cardCvv,
       })
       setOrder(result)
+      refreshCart()
     } catch (err) {
       setError(err.message)
     }

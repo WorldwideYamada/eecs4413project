@@ -1,9 +1,16 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api/client'
+import { useCart } from '../context/CartContext'
 
 export default function CartPage() {
-  const [cart, setCart] = useState({ items: [], total: 0 })
+  const { syncCart } = useCart()
+  const [cart, setCartState] = useState({ items: [], total: 0 })
+
+  function setCart(data) {
+    setCartState(data)
+    syncCart(data)
+  }
   const [error, setError] = useState('')
 
   async function load() {
