@@ -54,7 +54,7 @@ public class DataSeeder {
                                         1, 5, 70, "64.99", 28,
                                         "/images/wingspan.jpg"),
                                 game("bg007", "Uno",
-                                        "Classic colorful shedding card game for mixed ages.",
+                                        "Classic colorful shedding card game for mixed ages. Comes free with your XBox.",
                                         "Card Game", "Mattel", "Family", "Standard",
                                         2, 10, 20, "12.99", 100,
                                         "/images/unoitcamewithyourxbox.jpg"),
