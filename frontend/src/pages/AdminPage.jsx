@@ -17,7 +17,7 @@ const emptyItem = {
   playTimeMinutes: '60',
   price: '',
   quantity: '',
-  imageUrl: '/images/bg001.svg',
+  imageUrl: '/images/catan.jpg',
 }
 
 function toInstantStart(dateStr) {
