@@ -22,7 +22,7 @@ INSERT INTO item (
 ('bg006', 'Wingspan', 'Attract birds to your wildlife preserves in this engine builder.',
  'Board Game', 'Stonemaier Games', 'Strategy', 'Base', 1, 5, 70, 64.99, 28,
  '/images/bg006.svg'),
-('bg007', 'Uno', 'Classic colorful shedding card game for mixed ages.',
+('bg007', 'Uno', 'Classic colorful shedding card game for mixed ages. Comes free with your XBox.',
  'Card Game', 'Mattel', 'Family', 'Standard', 2, 10, 20, 12.99, 100,
  '/images/bg007.svg'),
 ('bg008', 'Gloomhaven: Jaws of the Lion', 'Tactical dungeon-crawling campaign for a smaller group.',
