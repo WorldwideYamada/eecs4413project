@@ -148,12 +148,20 @@ export default function CatalogPage() {
                     {item.minPlayers}–{item.maxPlayers} players
                     {item.playTimeMinutes ? ` · ~${item.playTimeMinutes} min` : ''}
                   </p>
-                  {item.lowStock && <p className="warn">Almost gone</p>}
+                  {item.quantity <= 0 ? (
+                    <p className="sold-out">Sold out</p>
+                  ) : item.lowStock ? (
+                    <p className="warn">Almost gone</p>
+                  ) : null}
                   <div className="product-footer">
                     <p className="price">${Number(item.price).toFixed(2)}</p>
-                    <button type="button" onClick={() => addToCart(item.itemId)}>
-                      Add to cart
-                    </button>
+                    {item.quantity <= 0 ? (
+                      <button type="button" disabled>Sold out</button>
+                    ) : (
+                      <button type="button" onClick={() => addToCart(item.itemId)}>
+                        Add to cart
+                      </button>
+                    )}
                   </div>
                 </div>
               </article>

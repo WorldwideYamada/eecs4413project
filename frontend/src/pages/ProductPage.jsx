@@ -52,18 +52,24 @@ export default function ProductPage() {
             <li><strong>Genre:</strong> {item.genre}</li>
           </ul>
           <p className="price">${Number(item.price).toFixed(2)}</p>
-          <p>In stock: <strong>{item.quantity}</strong></p>
-          {item.lowStock && <p className="warn">Almost gone…</p>}
-          <div className="row">
-            <input
-              type="number"
-              min="1"
-              max={item.quantity}
-              value={qty}
-              onChange={(e) => setQty(e.target.value)}
-            />
-            <button type="button" onClick={addToCart}>Add to cart</button>
-          </div>
+          {item.quantity <= 0 ? (
+            <p className="sold-out">Sold out</p>
+          ) : (
+            <>
+              <p>In stock: <strong>{item.quantity}</strong></p>
+              {item.lowStock && <p className="warn">Almost gone…</p>}
+              <div className="row">
+                <input
+                  type="number"
+                  min="1"
+                  max={item.quantity}
+                  value={qty}
+                  onChange={(e) => setQty(e.target.value)}
+                />
+                <button type="button" onClick={addToCart}>Add to cart</button>
+              </div>
+            </>
+          )}
           {error && <p className="error">{error}</p>}
           {message && <p className="ok">{message}</p>}
         </div>

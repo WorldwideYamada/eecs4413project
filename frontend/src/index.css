@@ -432,6 +432,21 @@ button.danger:hover { background: #912018; }
   font-size: 0.85rem;
   margin: 0;
 }
+.sold-out {
+  color: var(--danger);
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin: 0;
+}
+button:disabled {
+  background: #8a939c;
+  cursor: not-allowed;
+  transform: none;
+}
+button:disabled:hover {
+  background: #8a939c;
+  transform: none;
+}
 .error { color: var(--danger); }
 .ok { color: var(--ok); font-weight: 600; }
 .toast {
