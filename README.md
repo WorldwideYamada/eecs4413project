@@ -6,6 +6,28 @@ Board-game online store for EECS 4413 Winter 2026.
 - **Backend:** Spring Boot REST API at `backend/`
 - **Database:** H2 in-memory for local dev; SQL reference in `database/`
 
+## Source code and SQL scripts
+
+**Repository:** https://github.com/WorldwideYamada/eecs4413project
+
+**SQL scripts** (in this repo):
+
+- `database/schema.sql`
+- `database/seed.sql`
+
+### How to download the source code
+
+Clone with Git:
+
+```bash
+git clone https://github.com/WorldwideYamada/eecs4413project.git
+cd eecs4413project
+```
+
+Or open the repository link above → green **Code** button → **Download ZIP**.
+
+If you submitted a package on eClass instead of (or in addition to) GitHub, write: **submitted on eClass**.
+
 ## Quick start
 
 ### 1. Backend
