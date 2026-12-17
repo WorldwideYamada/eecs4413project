@@ -15,8 +15,8 @@ public interface OrderDao extends JpaRepository<PurchaseOrder, Long> {
     @Query("""
             SELECT o FROM PurchaseOrder o
             WHERE (:customerId IS NULL OR o.customer.id = :customerId)
-              AND (:fromDate IS NULL OR o.orderDate >= :fromDate)
-              AND (:toDate IS NULL OR o.orderDate <= :toDate)
+              AND (cast(:fromDate as timestamp) IS NULL OR o.orderDate >= :fromDate)
+              AND (cast(:toDate as timestamp) IS NULL OR o.orderDate <= :toDate)
             ORDER BY o.orderDate DESC
             """)
     List<PurchaseOrder> findFiltered(

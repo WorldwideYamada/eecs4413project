@@ -248,7 +248,13 @@ export default function AdminPage() {
                     <td>{o.customerUsername}</td>
                     <td>{new Date(o.orderDate).toLocaleString()}</td>
                     <td>${Number(o.totalAmount).toFixed(2)}</td>
-                    <td>{o.items.map((i) => `${i.itemName}×${i.quantity}`).join(', ')}</td>
+                    <td>
+                      {o.items.map((i) => (
+                        <div key={i.itemId}>
+                          {i.itemName} × {i.quantity} — ${Number(i.unitPrice).toFixed(2)} each
+                        </div>
+                      ))}
+                    </td>
                   </tr>
                 ))
               )}
