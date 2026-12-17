@@ -138,4 +138,19 @@ public final class Dtos {
     public record InventoryUpdateRequest(Integer quantity) {}
 
     public record ApiError(String message) {}
+
+    public record ChatRequest(String message) {}
+
+    /** A catalog link the help desk is allowed to offer. Item ids only — never a free-form URL. */
+    public record ChatLink(String label, String itemId) {}
+
+    public record ChatReply(String reply, List<String> suggestions, List<ChatLink> links) {
+        public ChatReply {
+            if (reply == null || reply.isBlank()) {
+                reply = "I can help with the catalog and checkout. Pick a question below.";
+            }
+            suggestions = suggestions == null ? List.of() : List.copyOf(suggestions);
+            links = links == null ? List.of() : List.copyOf(links);
+        }
+    }
 }

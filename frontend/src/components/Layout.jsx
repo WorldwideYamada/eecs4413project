@@ -1,10 +1,12 @@
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
+import ChatWidget from './ChatWidget'
 
 export default function Layout() {
   const { user, logout } = useAuth()
   const { count } = useCart()
+  const { pathname } = useLocation()
 
   return (
     <div className="app-shell">
@@ -44,6 +46,7 @@ export default function Layout() {
       <main className="main">
         <Outlet />
       </main>
+      {pathname === '/' && <ChatWidget />}
     </div>
   )
 }

@@ -60,6 +60,8 @@ public class SecurityConfig {
                                         .permitAll()
                                         .requestMatchers("/api/payment/**")
                                         .permitAll()
+                                        .requestMatchers("/api/chat", "/api/chat/**")
+                                        .permitAll()
                                         .requestMatchers("/h2-console/**")
                                         .permitAll()
                                         .requestMatchers("/api/admin/**")
