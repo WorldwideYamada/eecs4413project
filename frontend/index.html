@@ -11,6 +11,14 @@
       rel="stylesheet"
     />
     <title>Tabletop Vault · EECS 4413</title>
+    <script>
+      try {
+        var theme = localStorage.getItem('estore_theme')
+        if (theme === 'dark' || theme === 'light') {
+          document.documentElement.dataset.theme = theme
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
