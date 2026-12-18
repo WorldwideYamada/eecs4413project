@@ -12,8 +12,29 @@ The app runs as three containers:
 
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running
 - WSL 2 up to date (`wsl --update` if Docker shows “WSL needs updating”)
-- From the project root (`eecs4413project`)
+- From the project root (the folder that contains `docker-compose.yml`)
 - Host port **8080** free (stop local `mvnw spring-boot:run` if needed); UI uses **8088**
+
+## Get the code
+
+Clone:
+
+```bash
+git clone https://github.com/WorldwideYamada/eecs4413project.git
+cd eecs4413project
+```
+
+Or download the GitHub ZIP. Unzipping creates a nested folder:
+
+```text
+eecs4413project-main/
+  eecs4413project-main/     ← docker-compose.yml is here
+    docker-compose.yml
+    backend/
+    frontend/
+```
+
+`cd` into the **inner** folder before running Compose. If you stay in the outer folder, Docker reports `no configuration file provided: not found`.
 
 ## Start
 
@@ -21,12 +42,14 @@ The app runs as three containers:
 docker compose up --build
 ```
 
-First build can take several minutes (Maven + npm).
+First build can take several minutes (Maven + npm). Leave the terminal open while you use the site.
 
 ## Open the app
 
 - Store UI: http://localhost:8088  
 - API (optional): http://localhost:8080  
+
+`8088:80` in `docker-compose.yml` maps Nginx port 80 in the frontend container to port **8088** on your machine. The API container is mapped as `8080:8080`.
 
 Demo logins: `alice` / `password`, `admin` / `admin123`
 

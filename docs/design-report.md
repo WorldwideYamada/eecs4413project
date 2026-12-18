@@ -8,7 +8,7 @@
 
 | Document | Version | Date |
 |----------|---------|------|
-| Design Report | 1.0 | November 2026 |
+| Design Report | 1.1 | December 2026 |
 
 > **Team:** Fill in legal names / student numbers before submission.  
 > Git history currently shows commits under Bradley Mai (`WorldwideYamada`). Add all members below.
@@ -35,7 +35,7 @@ The system satisfies the course handout’s required customer and administrator 
 - Checkout with inventory checks, saved or temporary shipping/billing, **mock payment** (deny every 3rd attempt), order summary, stock decrement, cart clear  
 - Admin sales (filter by customer / product / date), inventory CRUD, and customer account editing  
 
-Non-functional goals include a clear front/back separation (React SPA ↔ Spring Boot REST), an explicit **DAO** layer, containerized deployment via Docker Compose, and documented API tests (Postman + curl).
+Non-functional goals include a clear front/back separation (React SPA ↔ Spring Boot REST), an explicit **DAO** layer, containerized deployment via Docker Compose, and documented API tests (Postman + curl). Extra UI features in the current build: help chat on the catalog page, dark-mode toggle, and admin inventory price display.
 
 ---
 
@@ -46,7 +46,7 @@ Non-functional goals include a clear front/back separation (React SPA ↔ Spring
 - Standard e-store fields: name, description, category (product type), brand (publisher), price, quantity, image  
 - Domain fields: `genre`, `minPlayers`, `maxPlayers`, `playTimeMinutes`, optional `model` (edition/year)
 
-This niche makes filters demo-friendly without complex inventory variants (sizes, SKUs, foil conditions). Seed data includes titles such as strategy, family, party, and cooperative games with local SVG cover art so the UI works offline.
+This niche makes filters demo-friendly without complex inventory variants (sizes, SKUs, foil conditions). Runtime seed data (`DataSeeder`) includes titles such as strategy, family, party, and cooperative games with local JPG cover art under `frontend/public/images` so the UI works offline. `database/seed.sql` is a SQL reference of the same catalog; the running app seeds from Java, which also refreshes image URLs to the JPG files.
 
 Demo accounts (seeded):
 
@@ -62,7 +62,7 @@ Demo accounts (seeded):
 | Layer | Choice | Rationale |
 |-------|--------|-----------|
 | Frontend | React 19 + Vite + React Router | SPA “view” layer; fast local DX |
-| Backend | Java 17 + Spring Boot 3 | Course-aligned; MVC + Security + JPA |
+| Backend | Java 17 + Spring Boot 4.2 | Course-aligned; MVC + Security + JPA |
 | Persistence | Spring Data JPA + DAO interfaces | Handout DAO requirement; portable SQL |
 | Local DB | H2 (in-memory, PostgreSQL mode) | Zero-setup development |
 | Deploy DB | PostgreSQL 16 | Production-like Docker profile |
@@ -252,8 +252,9 @@ erDiagram
 | Orders | `/api/orders` | Checkout; list my orders |
 | Payment | `/api/payment` | `POST /authorize` mock gateway |
 | Admin | `/api/admin` | Sales filters; users list/update; inventory CRUD |
+| Chat | `/api/chat` | Public help desk: `GET /suggestions`, `POST` a question |
 
-Public endpoints: catalog GET, auth register/login, cart, and payment authorize.  
+Public endpoints: catalog GET, auth register/login, cart, payment authorize, and chat.  
 Authenticated: profile, checkout, order history.  
 Admin-only: `/api/admin/**`.
 
@@ -264,7 +265,8 @@ Admin-only: `/api/admin/**`.
 - **`CartService`** — guest or user cart resolution; merge semantics on identity; quantity validation against stock where appropriate.  
 - **`PaymentService`** — isolated mock payment web service (see §8).  
 - **`OrderService`** — transactional checkout: stock check → payment → persist order → decrement inventory → clear cart.  
-- **`AdminService`** — sales queries, user edits, inventory create/update.
+- **`AdminService`** — sales queries, user edits, inventory create/update.  
+- **`ChatService`** — catalog/help answers for the store widget; replies use live catalog data or known checkout/account rules.
 
 ### 6.3 DAO pattern
 
@@ -320,9 +322,11 @@ classDiagram
 | `pages/CatalogPage.jsx` | Search, filters, sort, product grid |
 | `pages/ProductPage.jsx` | Detail + add to cart |
 | `pages/CartPage.jsx` | Line edit/remove, totals |
-| `pages/CheckoutPage.jsx` | Saved vs temporary info; place order |
-| `pages/ProfilePage.jsx` | Personal, card, addresses, order history |
-| `pages/AdminPage.jsx` | Sales filters, inventory, user edit |
+| `pages/CheckoutPage.jsx` | Saved vs temporary info; place order; refresh profile after success |
+| `pages/ProfilePage.jsx` | Personal, card, addresses, order history; reload on open |
+| `pages/AdminPage.jsx` | Sales filters, inventory (qty + price), user edit |
+| `components/Layout.jsx` | Nav, dark-mode toggle (`localStorage` key `estore_theme`) |
+| `components/ChatWidget.jsx` | Help chat on the catalog page (`/api/chat`) |
 | `context/AuthContext.jsx` | Session user + login/logout |
 | `api/client.js` | `fetch` wrapper: Bearer token + guest key |
 
@@ -424,12 +428,15 @@ Covered scenarios include listing/filtering catalog, guest cart headers, login t
 - Register new user; update profile addresses  
 - Browse with genre + player filters; open product; verify stock  
 - Guest add-to-cart → login → checkout with saved card  
+- After checkout, open Profile and confirm the new order is listed  
 - Force payment failure (3rd attempt) and retry  
-- Admin: filter sales by customer/date; edit user; adjust inventory  
+- Catalog Help chat: ask “What's the cheapest game?”  
+- Dark-mode toggle in the top bar  
+- Admin: filter sales by customer/date; edit user; adjust inventory; view price
 
 ### 11.3 Unit scaffolding
 
-Spring Boot test module includes the default context load test (`EstoreBackendApplicationTests`). Primary evidence for the handout is the **Postman/curl** suite.
+Spring Boot tests include the context load test (`EstoreBackendApplicationTests`) and `ChatServiceTest`, which checks that help answers stay on catalog facts and known store rules. Primary evidence for the handout is the **Postman/curl** suite.
 
 ---
 
@@ -488,6 +495,9 @@ cd frontend; npm install; npm run dev
 - Board-game-specific filters (genre, player count)  
 - Dockerized **Postgres** (not only H2) for realistic deployment  
 - Documented smoke script for one-command API verification  
+- Catalog **help chat** (`/api/chat`) with starter questions  
+- **Dark mode** toggle stored in the browser  
+- Admin inventory table shows **price** as well as quantity
 
 Optional future extras (not required): wish list, reviews/ratings, sales charts, PDF invoices, email confirmations.
 
@@ -495,12 +505,13 @@ Optional future extras (not required): wish list, reviews/ratings, sales charts,
 
 ## 14. Challenges and lessons learned
 
-1. **Image URLs in seed data** — external Unsplash links broke offline; switched to local SVG assets under the frontend so catalog always renders.  
+1. **Image URLs in seed data** — external Unsplash links broke offline; switched to local assets under the frontend. The current build serves JPG covers (`/images/catan.jpg`, etc.).
 2. **Postgres vs H2 query quirks** — catalog search originally risked `LOWER(bytea)` binding issues on Postgres; the DAO now expects pre-lowercased parameters from the service layer.  
 3. **Docker on Windows** — Docker Desktop required an up-to-date WSL 2 kernel (`wsl --update`) before the engine would start; documented for graders.  
 4. **Port conflicts** — local `spring-boot:run` and Compose both want `:8080`; stop the local server before `docker compose up`.  
-5. **Scope control** — niche (board games) improved demos without expanding inventory complexity (avoided clothing size matrices, card variants, etc.).  
-6. **Admin completeness** — early builds listed sales/users without filters/edit forms; finishing those UIs closed a clear marking gap once APIs already existed.
+5. **GitHub ZIP layout** — Download ZIP unpacks as `eecs4413project-main/eecs4413project-main`. Compose must run in the inner folder that contains `docker-compose.yml`.  
+6. **Scope control** — niche (board games) improved demos without expanding inventory complexity (avoided clothing size matrices, card variants, etc.).  
+7. **Admin completeness** — early builds listed sales/users without filters/edit forms; finishing those UIs closed a clear marking gap once APIs already existed.
 
 ---
 
@@ -523,6 +534,7 @@ Optional future extras (not required): wish list, reviews/ratings, sales charts,
 | Nov 26–28 | MVP build | Auth, catalog, cart, checkout, admin shell |
 | Nov 28 | Gap close | Admin filters/edit; profile addresses; Postman; Docker |
 | Nov 28 | Report | Design document assembled |
+| Dec 2026 | Polish + extras | JPG covers, help chat, dark mode, admin price, purchase-history refresh, docs 1.1 |
 
 _(Attach full meeting minutes if the course requires them.)_
 
@@ -537,7 +549,7 @@ _(Attach full meeting minutes if the course requires them.)_
 | 3. Admin + profile polish | Mid–late | Completed |
 | 4. API tests | Late | Completed |
 | 5. Docker deploy | Late | Completed |
-| 6. Design report | Final | Completed (this doc) |
+| 6. Design report | Final | Completed (this doc, updated for the December build) |
 
 ---
 
@@ -549,11 +561,12 @@ Generative AI tools (including Cursor agents) were used to accelerate scaffoldin
 
 ## 18. How to evaluate (TA checklist)
 
-1. `docker compose up --build` → open http://localhost:8088  
-2. Login as `alice` / `password` — browse, filter by genre/players, checkout (retry if every 3rd payment fails)  
-3. Login as `admin` / `admin123` — sales filters, inventory edit, user edit  
-4. Import `docs/postman/TabletopVault.postman_collection.json` or run `scripts/api-smoke-test.ps1` against `:8080`  
-5. Review this document + `database/schema.sql` + layered packages under `backend/src/main/java/com/eestore`
+1. From the folder that contains `docker-compose.yml`: `docker compose up --build` → open http://localhost:8088  
+2. Login as `alice` / `password` — browse, filter by genre/players, checkout (retry if every 3rd payment fails), then confirm Profile purchase history  
+3. Catalog Help chat — “What's the cheapest game?” should answer from the live catalog  
+4. Login as `admin` / `admin123` — sales filters, inventory edit (qty and price column), user edit  
+5. Import `docs/postman/TabletopVault.postman_collection.json` or run `scripts/api-smoke-test.ps1` against `:8080`  
+6. Review this document + `database/schema.sql` + layered packages under `backend/src/main/java/com/eestore`
 
 ---
 
@@ -572,6 +585,11 @@ curl -s -X POST http://localhost:8080/api/auth/login \
 curl -s -X POST http://localhost:8080/api/payment/authorize \
   -H "Content-Type: application/json" \
   -d "{\"cardNumber\":\"4111111111111111\",\"cardExpiry\":\"12/30\",\"cardCvv\":\"123\",\"amount\":49.99}"
+
+# Help chat
+curl -s -X POST http://localhost:8080/api/chat \
+  -H "Content-Type: application/json" \
+  -d "{\"message\":\"What's the cheapest game?\"}"
 ```
 
 ## Appendix B — Repository map

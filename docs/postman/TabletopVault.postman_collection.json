@@ -420,9 +420,36 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"itemId\": \"bg999\",\n  \"name\": \"Test Game\",\n  \"description\": \"API test item\",\n  \"category\": \"Board Game\",\n  \"brand\": \"Test Pub\",\n  \"genre\": \"Family\",\n  \"model\": \"Base\",\n  \"minPlayers\": 2,\n  \"maxPlayers\": 4,\n  \"playTimeMinutes\": 30,\n  \"price\": 19.99,\n  \"quantity\": 10,\n  \"imageUrl\": \"/images/bg001.svg\"\n}"
+              "raw": "{\n  \"itemId\": \"bg999\",\n  \"name\": \"Test Game\",\n  \"description\": \"API test item\",\n  \"category\": \"Board Game\",\n  \"brand\": \"Test Pub\",\n  \"genre\": \"Family\",\n  \"model\": \"Base\",\n  \"minPlayers\": 2,\n  \"maxPlayers\": 4,\n  \"playTimeMinutes\": 30,\n  \"price\": 19.99,\n  \"quantity\": 10,\n  \"imageUrl\": \"/images/catan.jpg\"\n}"
             },
             "url": "{{baseUrl}}/api/admin/inventory"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Chat",
+      "item": [
+        {
+          "name": "Chat suggestions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/chat/suggestions"
+          }
+        },
+        {
+          "name": "Ask cheapest game",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"What's the cheapest game?\"\n}"
+            },
+            "url": "{{baseUrl}}/api/chat"
           }
         }
       ]

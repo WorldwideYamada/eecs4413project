@@ -4,14 +4,23 @@ Handout requirement: backend test cases via **Postman**, **curl**, or browser.
 
 ## Prerequisites
 
-1. Start the backend:
+Use either local backend or the Docker stack. Both expose the API at `http://localhost:8080`.
+
+Local:
 
 ```powershell
 cd backend
 .\mvnw.cmd spring-boot:run
 ```
 
-2. Base URL: `http://localhost:8080`
+Docker (from the project root that contains `docker-compose.yml`):
+
+```powershell
+docker compose up --build
+```
+
+Base URL: `http://localhost:8080`  
+Docker UI: `http://localhost:8088` (same API through the Nginx `/api` proxy)
 
 ## Demo accounts
 
@@ -30,6 +39,7 @@ cd backend
    - **3. Auth** (saves customer + admin tokens)
    - **4. Checkout + Payment**
    - **5. Admin**
+   - **6. Chat** (public help desk)
 
 Collection variables: `baseUrl`, `token`, `adminToken`, `guestKey`, `itemId`, `customerId`.
 
@@ -92,6 +102,17 @@ curl -s -X POST http://localhost:8080/api/orders/checkout \
 Note: mock payment **denies every 3rd** authorize attempt with  
 `Credit Card Authorization Failed.`
 
+### Chat (public)
+
+```bash
+curl -s http://localhost:8080/api/chat/suggestions
+curl -s -X POST http://localhost:8080/api/chat \
+  -H "Content-Type: application/json" \
+  -d "{\"message\":\"What's the cheapest game?\"}"
+```
+
+The help widget on the catalog page uses these endpoints. Replies come from the live catalog or known store rules (price, stock, checkout). Guests can call chat without a token.
+
 ### Admin
 
 ```bash
@@ -119,6 +140,7 @@ curl -s http://localhost:8080/api/admin/users \
 | Payment | mock authorize REST service |
 | Orders | checkout, purchase history |
 | Admin | sales (+ filters), users, inventory |
+| Chat | suggestions, ask a catalog/checkout question |
 
 ## Expected results
 
