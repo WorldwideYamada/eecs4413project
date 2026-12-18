@@ -14,7 +14,7 @@ const emptyAddress = {
 }
 
 export default function CheckoutPage() {
-  const { user } = useAuth()
+  const { user, refresh } = useAuth()
   const { refreshCart } = useCart()
   const navigate = useNavigate()
   const [cart, setCart] = useState(null)
@@ -82,6 +82,11 @@ export default function CheckoutPage() {
       })
       setOrder(result)
       refreshCart()
+      try {
+        await refresh()
+      } catch {
+        /* order succeeded; profile can reload history on visit */
+      }
     } catch (err) {
       setError(err.message)
     }

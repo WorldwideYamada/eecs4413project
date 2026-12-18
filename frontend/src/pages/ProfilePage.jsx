@@ -11,6 +11,17 @@ export default function ProfilePage() {
   const [error, setError] = useState('')
 
   useEffect(() => {
+    if (!user) return undefined
+    let cancelled = false
+    refresh().catch((err) => {
+      if (!cancelled) setError(err.message)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [user?.id, refresh])
+
+  useEffect(() => {
     if (user) {
       setForm({
         firstName: user.firstName || '',

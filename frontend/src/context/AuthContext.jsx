@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { api, getToken, setToken } from '../api/client'
 
 const AuthContext = createContext(null)
@@ -43,11 +43,11 @@ export function AuthProvider({ children }) {
     setUser(null)
   }
 
-  async function refresh() {
+  const refresh = useCallback(async () => {
     const me = await api.get('/api/auth/me')
     setUser(me)
     return me
-  }
+  }, [])
 
   return (
     <AuthContext.Provider value={{ user, loading, login, register, logout, refresh, setUser }}>
