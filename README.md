@@ -28,18 +28,26 @@ Or open the repository link above → green **Code** button → **Download ZIP**
 
 If you submitted a package on eClass instead of (or in addition to) GitHub, write: **submitted on eClass**.
 
-## Quick start
+## Run locally
 
-### 1. Backend
+### What you need first
+
+- **Java 17 or newer** (check with `java -version`)
+- **Node.js 20 or newer** (check with `node -v`)
+- Nothing else. No Maven, no Spring Boot, and no database to install.
+
+**Why Spring Boot doesn't need to be installed:** Spring Boot is a library, not a program. Its list of libraries is in `backend/pom.xml`. The Maven wrapper (`mvnw`) included in the `backend/` folder downloads Maven and those libraries the first time you run the backend. The database is also a library. We use H2, a SQL database written in Java. It runs inside the backend's own process, so there's no separate database program to install or start.
+
+### 1. Start the backend (terminal 1)
 
 ```powershell
 cd backend
 .\mvnw.cmd spring-boot:run
 ```
 
-API: http://localhost:8080
+On Mac or Linux, use `./mvnw spring-boot:run`. The first run takes about a minute while it downloads. The API is ready at http://localhost:8080 once it stops printing startup messages.
 
-### 2. Frontend
+### 2. Start the frontend (terminal 2)
 
 ```powershell
 cd frontend
@@ -47,7 +55,9 @@ npm install
 npm run dev
 ```
 
-App: http://localhost:5173
+Open http://localhost:5173 in your browser.
+
+**Good to know:** the database is in memory, so it resets from scratch when the backend stops and runs again. The starter games and demo accounts are added on every startup by `DataSeeder.java`.
 
 ## Demo accounts
 
